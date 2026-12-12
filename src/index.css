@@ -2280,7 +2280,7 @@ legend span {
   color: var(--yellow);
 }
 
-/* Gifts without the big Gemini card */
+/* Gifts: a single table */
 .gifts.gifts-one {
   grid-template-columns: 1fr;
   max-width: 760px;
