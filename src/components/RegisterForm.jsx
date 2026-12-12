@@ -14,7 +14,6 @@ const initial = {
   profile: '',
   institution: '',
   level: '',
-  laptop: '',
   notes: '',
   consent: false,
   // Pre-select the group when only one is open
@@ -25,7 +24,6 @@ const initial = {
 
 const PROFILES = ['أستاذ ابتدائي', 'أستاذ متوسط', 'أستاذ ثانوي', 'أستاذ جامعي', 'طالب دكتوراه', 'مكوّن / تكوين مهني', 'أخرى']
 const LEVELS = ['مبتدئ', 'متوسط', 'متقدم']
-const LAPTOP = ['نعم', 'لا، أحتاج حلًا']
 const NOTES_MAX = 500
 const PAYMENTS = [
   ['online', 'الدفع الإلكتروني', 'بطاقة CIB أو الذهبية، عبر رابط Slick-Pay'],
@@ -348,9 +346,12 @@ export default function RegisterForm() {
                     <Field label="مستواك في استخدام الحاسوب" name="level" error={visible('level')} required full>
                       <Choices name="level" options={LEVELS} value={values.level} onChange={onChange} error={visible('level')} />
                     </Field>
-                    <Field label="هل ستحضر حاسوبًا محمولًا؟" name="laptop" error={visible('laptop')} required full>
-                      <Choices name="laptop" options={LAPTOP} value={values.laptop} onChange={onChange} error={visible('laptop')} />
-                    </Field>
+                    <p className="laptop-note" role="note">
+                      <span aria-hidden="true">💻</span>
+                      <span>
+                        <b>ملاحظة مهمة:</b> إحضار حاسوب محمول شخصي ضروري من أجل السير الحسن للدورة، فالتكوين تطبيقي على الحاسوب طوال اليومين.
+                      </span>
+                    </p>
                   </div>
                 </fieldset>
 
