@@ -2287,40 +2287,103 @@ legend span {
   margin-inline: auto;
 }
 
-/* ---------- Testimonials ---------- */
-.reviews {
+/* ---------- Testimonials (marquee) ---------- */
+.reviews-sec {
+  background: linear-gradient(180deg, #fff, var(--purple-50));
+  overflow: hidden;
+}
+
+.mq-wrap {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 22px;
+}
+
+.mq {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.mq-track {
+  display: flex;
+  width: max-content;
+  animation: mq-scroll var(--mq-dur, 70s) linear infinite;
+}
+
+.mq-rev .mq-track {
+  animation-direction: reverse;
+}
+
+.mq:hover .mq-track,
+.mq:focus-within .mq-track,
+.mq:active .mq-track {
+  animation-play-state: paused;
+}
+
+.mq-set {
+  display: flex;
+  align-items: stretch;
   gap: 20px;
+  padding: 10px 10px 16px;
+}
+
+@keyframes mq-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .review {
   position: relative;
+  flex: none;
+  width: min(360px, 82vw);
   margin: 0;
-  padding: 28px 24px 22px;
+  padding: 26px 22px 20px;
   border-radius: 22px;
   background: #fff;
   border: 1px solid var(--line);
-  border-top: 6px solid var(--purple-500);
-  display: grid;
-  gap: 16px;
+  border-top: 5px solid var(--purple-500);
+  box-shadow: 0 14px 30px -22px rgba(60, 6, 97, 0.55);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  direction: rtl;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.review:hover {
+  transform: translateY(-6px) rotate(-0.6deg);
+  border-top-color: var(--yellow);
+  box-shadow: 0 22px 40px -22px rgba(138, 11, 214, 0.7);
 }
 
 .review-mark {
   position: absolute;
-  top: 4px;
-  left: 18px;
-  font-size: 4.5rem;
+  top: 2px;
+  left: 16px;
+  font-size: 4.6rem;
   line-height: 1;
   color: var(--purple-100);
   font-family: Georgia, serif;
+  pointer-events: none;
 }
 
 .review blockquote {
+  position: relative;
   margin: 0;
-  font-size: 1.08rem;
-  line-height: 1.9;
+  font-size: 1.02rem;
+  line-height: 1.85;
   color: var(--purple-950);
+}
+
+.review figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .review figcaption b {
@@ -2330,4 +2393,38 @@ legend span {
 
 .review figcaption small {
   color: var(--text-2);
+  font-size: 0.85rem;
+}
+
+.review-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.review-avatar.av0 { background: linear-gradient(135deg, #8a0bd6, #541183); }
+.review-avatar.av1 { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.review-avatar.av2 { background: linear-gradient(135deg, #0ea5a4, #0f766e); }
+.review-avatar.av3 { background: linear-gradient(135deg, #e11d74, #9d174d); }
+.review-avatar.av4 { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+
+/* No motion: rows become swipeable lists */
+@media (prefers-reduced-motion: reduce) {
+  .mq {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .mq-track {
+    animation: none;
+  }
+  .mq-set[aria-hidden] {
+    display: none;
+  }
 }

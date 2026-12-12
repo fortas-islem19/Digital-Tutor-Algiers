@@ -703,26 +703,49 @@ export function Location() {
   )
 }
 
-/* ---------- Testimonials (hidden until TESTIMONIALS in data.js has entries) ---------- */
+/* ---------- Testimonials: two rows that scroll in opposite directions ---------- */
+function ReviewCard({ text, name, i }) {
+  return (
+    <figure className="review">
+      <span className="review-mark" aria-hidden="true">”</span>
+      <blockquote dir="auto">{text}</blockquote>
+      <figcaption>
+        <span className={`review-avatar av${i % 5}`} aria-hidden="true">
+          {[...name.replace(/^(المدربة|أم)\s+/, '')][0]}
+        </span>
+        <span>
+          <b dir="auto">{name}</b>
+          <small>دورة الأستاذ الرقمي</small>
+        </span>
+      </figcaption>
+    </figure>
+  )
+}
+
 export function Testimonials() {
   if (!TESTIMONIALS.length) return null
+  const half = Math.ceil(TESTIMONIALS.length / 2)
+  const rows = [TESTIMONIALS.slice(0, half), TESTIMONIALS.slice(half)].filter((r) => r.length)
   return (
-    <section className="sec sec-soft" id="reviews">
+    <section className="sec reviews-sec" id="reviews">
       <div className="wrap">
-        <SectionTitle kicker="آراء المشاركين" title="ماذا قال المشاركون في الأفواج السابقة؟" />
-        <div className="reviews">
-          {TESTIMONIALS.map(([text, name, role], i) => (
-            <Reveal key={name + i} delay={(i % 3) * 0.08} as="figure" className="review">
-              <span className="review-mark" aria-hidden="true">”</span>
-              <blockquote>{text}</blockquote>
-              <figcaption>
-                <b>{name}</b>
-                {role && <small>{role}</small>}
-              </figcaption>
-            </Reveal>
-          ))}
-        </div>
+        <SectionTitle kicker="آراء المشاركين" title="ماذا قال المشاركون في الدورات السابقة؟" text="من تعليقات المشاركين على صفحة السبورة في فيسبوك." />
       </div>
+      <Reveal className="mq-wrap">
+        {rows.map((row, r) => (
+          <div key={r} className={`mq${r ? ' mq-rev' : ''}`} dir="ltr">
+            <div className="mq-track" style={{ '--mq-dur': `${row.length * 9}s` }}>
+              {[0, 1].map((copy) => (
+                <div key={copy} className="mq-set" aria-hidden={copy === 1 || undefined}>
+                  {row.map(([text, name], k) => (
+                    <ReviewCard key={name + k} text={text} name={name} i={r * half + k} />
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </Reveal>
     </section>
   )
 }
