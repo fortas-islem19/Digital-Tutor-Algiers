@@ -6,7 +6,7 @@ export const AXES = [
     title: 'إنشاء المحتوى التعليمي',
     content: 'كتابة الأوامر (Prompts)، وإعداد المذكرات والملخصات والأنشطة.',
     goal: 'إنشاء محتوى تعليمي احترافي باستخدام أدوات الذكاء الاصطناعي.',
-    tools: ['ChatGPT', 'Claude', 'Gemini'],
+    tools: ['ChatGPT', 'Claude'],
   },
   {
     title: 'الدروس التفاعلية',

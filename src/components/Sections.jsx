@@ -210,7 +210,7 @@ export function Groups() {
 }
 
 /* ---------- Tools strip ---------- */
-const ALL_TOOLS = ['ChatGPT', 'Gemini', 'Claude', 'Canva', 'Google AI Studio', 'NotebookLM', 'Gamma', 'Manus', 'Google Flow', 'ElevenLabs', 'Google Forms', 'Brisk', 'Napkin']
+const ALL_TOOLS = ['ChatGPT', 'Claude', 'Canva', 'Google AI Studio', 'NotebookLM', 'Gamma', 'Manus', 'Google Flow', 'ElevenLabs', 'Google Forms', 'Brisk', 'Napkin']
 
 export function ToolsStrip() {
   return (
