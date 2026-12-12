@@ -2428,3 +2428,23 @@ legend span {
     display: none;
   }
 }
+
+/* Laptop reminder in the form */
+.laptop-note {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 2px solid var(--red);
+  background: #fdecea;
+  color: var(--red);
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.laptop-note b {
+  font-weight: 800;
+}

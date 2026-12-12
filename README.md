@@ -40,7 +40,7 @@ Validation (in `src/lib/validate.js`):
 - Full name: letters only, first name and surname
 - Phone: Algerian mobile (05/06/07), accepts `0661234567`, `06 61 23 45 67`, `+213…`, `00213…`; sent normalized as `0XXXXXXXXX`
 - Email: required and checked; a hint recommends Gmail, which the course needs for platform accounts
-- Wilaya, status, computer level, laptop: required
+- Wilaya, status, computer level: required (a red note reminds participants that a laptop is required)
 - Consent: required
 - Errors show when a field is left or on submit, the first invalid field gets focus, and a hidden honeypot field drops bot submissions.
 
