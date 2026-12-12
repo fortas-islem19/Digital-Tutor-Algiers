@@ -339,6 +339,7 @@ export function Program() {
 const CAPTIONS = [
   // Checked first, so place photos keep their caption even if their name has another keyword
   ['biskra', 'دورة بسكرة'],
+  ['setif', 'دورة سطيف'],
   ['algiers', 'دورة الجزائر العاصمة'],
   ['certificate', 'تسليم شهادات المشاركة في ختام الدورة'],
   ['trainer', 'شرح تطبيقي مع المدرّب'],
