@@ -2448,3 +2448,22 @@ legend span {
 .laptop-note b {
   font-weight: 800;
 }
+
+/* Area line under a venue name */
+.fact-sub {
+  display: block;
+  margin-top: 2px;
+}
+
+.group-venue span small {
+  display: block;
+  font-weight: 600;
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+.venue .where-info .venue-area {
+  margin: -10px 0 0;
+  font-weight: 700;
+  color: var(--purple-500);
+}

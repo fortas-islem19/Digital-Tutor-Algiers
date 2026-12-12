@@ -33,14 +33,14 @@ export const OLD_PRICE = 22000
 export const VENUES = {
   ecf: {
     name: 'ECF Coworking',
-    address: 'ECF Coworking، الجزائر العاصمة',
+    address: 'باب الزوار، الجزائر العاصمة',
     mapsLink: 'https://maps.app.goo.gl/Z42Faa75DWY1NiFv9',
     // Embedded map (no API key needed). Replace the query with exact coordinates if the pin is off.
     embed: 'https://maps.google.com/maps?q=ECF%20Coworking%20Alger&z=16&output=embed',
   },
   faracha: {
     name: 'Faracha Holistic Center',
-    address: 'Faracha Holistic Center، الجزائر العاصمة',
+    address: 'باب الزوار، الجزائر العاصمة',
     mapsLink: 'https://maps.app.goo.gl/R2aKyQLqjM6MgEoL8?g_st=atm',
     embed: 'https://maps.google.com/maps?q=Faracha%20Holistic%20Center&z=16&output=embed',
   },
@@ -91,7 +91,7 @@ export const seatsText = (g) => {
   if (g.seatsTaken <= 0) return `${COURSE.seats} مقعدًا فقط`
   return left <= 10 ? `بقي ${left} مقاعد فقط` : `بقي ${left} مقعدًا`
 }
-export const groupLabel = (g) => `${g.name} (${g.dates}) — ${venueOf(g).name}`
+export const groupLabel = (g) => `${g.name} (${g.dates}) — ${venueOf(g).name}، ${venueOf(g).address}`
 
 export const formatDA = (n) => `${n.toLocaleString('en-US')} دج`
 

@@ -26,10 +26,10 @@ const PROFILES = ['أستاذ ابتدائي', 'أستاذ متوسط', 'أست�
 const LEVELS = ['مبتدئ', 'متوسط', 'متقدم']
 const NOTES_MAX = 500
 const PAYMENTS = [
-  ['online', 'الدفع الإلكتروني', 'بطاقة CIB أو الذهبية، عبر رابط Slick-Pay'],
+  ['online', 'الدفع الإلكتروني', 'ببطاقة CIB أو الذهبية'],
   ['transfer', 'الدفع عبر البريد', 'تحويل إلى حساب CCP أو بريدي موب'],
 ]
-const PAYMENT_LABEL = { online: 'دفع إلكتروني (رابط Slick-Pay)', transfer: 'تحويل CCP / بريدي موب' }
+const PAYMENT_LABEL = { online: 'دفع إلكتروني (CIB / الذهبية)', transfer: 'تحويل CCP / بريدي موب' }
 
 const groupById = (id) => GROUPS.find((g) => g.id === id)
 
@@ -274,7 +274,7 @@ export default function RegisterForm() {
               </Result>
             ) : state === 'redirecting' ? (
               <Result tone="wait" title={`تم تسجيلك في ${groupById(values.group)?.name || 'الدورة'}، جارٍ تحويلك إلى صفحة الدفع...`} actions={<a href={PAYMENT.slickLink} className="btn btn-yellow">افتح صفحة الدفع</a>}>
-                <p>ستنتقل الآن إلى صفحة Slick-Pay لإتمام الدفع ببطاقة CIB أو الذهبية. إذا لم تنتقل تلقائيًا، اضغط على الزر.</p>
+                <p>ستنتقل الآن إلى صفحة الدفع الإلكتروني لإتمام الدفع ببطاقة CIB أو الذهبية. إذا لم تنتقل تلقائيًا، اضغط على الزر.</p>
               </Result>
             ) : (
               <motion.form key="form" onSubmit={onSubmit} noValidate exit={{ opacity: 0, y: -20 }} aria-label="استمارة التسجيل في دورة الأستاذ الرقمي">
@@ -296,7 +296,7 @@ export default function RegisterForm() {
                             </span>
                             <span className="go-dates">{g.dates}</span>
                             <small className="go-days">{g.days.join(' و')}</small>
-                            <small className="go-venue">📍 {venueOf(g).name}</small>
+                            <small className="go-venue">📍 {venueOf(g).name}، {venueOf(g).address}</small>
                             <small className={`go-badge ${g.full ? 'full' : 'open'}`}>{seatsText(g)}</small>
                           </span>
                         </label>
