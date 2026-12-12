@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import logoWhite from '../assets/logo-mark-white.png'
 import logoFull from '../assets/logo-full-purple.png'
 import { COURSE, OLD_PRICE, OPEN_GROUPS, PAST_GROUPS, PHONES, PRICE, SHOWN_GROUPS, VENUES, formatDA, seatsLeft, seatsText, venueOf } from '../config'
-import { AUDIENCE, AXES, FAQ, OUTPUTS, RECORDED, REQUIREMENTS, SCHEDULE, TESTIMONIALS, TOOL_GIFTS } from '../data'
+import { AUDIENCE, AXES, FAQ, OUTPUTS, RECORDED, REQUIREMENTS, TESTIMONIALS, TOOL_GIFTS } from '../data'
 import { CalendarIcon, CameraIcon, CapIcon, CheckIcon, ClockIcon, GiftIcon, PhoneIcon, PinIcon, PlayIcon, UsersIcon } from './Icons'
 import { Reveal } from './Motion'
 
@@ -35,8 +35,7 @@ function SectionTitle({ kicker, title, text }) {
 /* ---------- Header ---------- */
 const NAV = [
   ['#groups', 'الأفواج'],
-  ['#learn', 'ماذا ستتعلم'],
-  ['#program', 'البرنامج'],
+  ['#learn', 'محاور الدورة'],
   ['#gifts', 'الهدايا'],
   ['#where', 'المكان'],
   ['#faq', 'أسئلة'],
@@ -106,7 +105,7 @@ export function Hero() {
   const facts = [
     [CalendarIcon, ONE_OPEN ? 'الفوج المفتوح' : 'الأفواج المفتوحة', shortDates],
     [ClockIcon, 'التوقيت', COURSE.hours],
-    [PinIcon, 'المكان', OPEN_VENUES.map((v) => v.name).join(' و')],
+    [PinIcon, 'المكان', OPEN_VENUES.map((v) => v.name).join(' و'), [...new Set(OPEN_VENUES.map((v) => v.address))].join(' / ')],
     [UsersIcon, 'المقاعد', `${COURSE.seats} مقعدًا لكل فوج`],
   ]
   return (
@@ -144,12 +143,13 @@ export function Hero() {
 
       <div className="wrap">
         <motion.ul className="facts" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}>
-          {facts.map(([Icon, label, value]) => (
+          {facts.map(([Icon, label, value, sub]) => (
             <li key={label}>
               <Icon width={26} height={26} />
               <div>
                 <small>{label}</small>
                 <b>{value}</b>
+                {sub && <small className="fact-sub">{sub}</small>}
               </div>
             </li>
           ))}
@@ -175,7 +175,11 @@ export function Groups() {
                 </div>
                 <p className="group-dates">{g.dates}</p>
                 <p className="group-venue">
-                  <PinIcon width={18} height={18} /> {venueOf(g).name}
+                  <PinIcon width={18} height={18} />
+                  <span>
+                    {venueOf(g).name}
+                    <small>{venueOf(g).address}</small>
+                  </span>
                 </p>
                 <ul className="group-days">
                   {g.days.map((d, k) => (
@@ -278,9 +282,6 @@ export function Learn() {
                     </b>
                   ))}
                 </div>
-                <p className="panel-when">
-                  <ClockIcon width={18} height={18} /> {a.when}
-                </p>
               </motion.div>
             </AnimatePresence>
           </div>
@@ -293,41 +294,6 @@ export function Learn() {
           </div>
           <p>ورشات عمل فردية وجماعية وأمثلة من الواقع الصفي، وتختم الدورة بمشروع: درس رقمي متكامل من إنجازك.</p>
         </Reveal>
-      </div>
-    </section>
-  )
-}
-
-/* ---------- Programme (tabs) ---------- */
-export function Program() {
-  const [day, setDay] = useState(0)
-  return (
-    <section className="sec sec-tint" id="program">
-      <div className="wrap">
-        <SectionTitle kicker="البرنامج الزمني" title={`يومان، ${COURSE.totalHours} ساعة تكوين`} text={`نفس البرنامج في كل الأفواج: ${COURSE.hoursPerDay} ساعات في اليوم، ${COURSE.hours}، مع استراحة قهوة.`} />
-        <div className="day-tabs" role="tablist">
-          {COURSE.days.map((d, i) => (
-            <button key={d.label} type="button" role="tab" aria-selected={day === i} className={day === i ? 'on' : ''} onClick={() => setDay(i)}>
-              <b>{d.label}</b>
-              <span>{d.theme}</span>
-            </button>
-          ))}
-        </div>
-        <AnimatePresence mode="wait">
-          <motion.div key={day} className="timeline" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.25 }}>
-            <h3>{COURSE.days[day].theme}</h3>
-            <ol>
-              {SCHEDULE[day].map(([from, to, what, rest]) => (
-                <li key={from} className={rest ? 'rest' : ''}>
-                  <span className="time">
-                    {from} ← {to}
-                  </span>
-                  <span className="what">{what}</span>
-                </li>
-              ))}
-            </ol>
-          </motion.div>
-        </AnimatePresence>
       </div>
     </section>
   )
@@ -657,8 +623,8 @@ export function Location() {
       <div className="wrap">
         <SectionTitle
           kicker="مكان الدورة"
-          title={two ? 'مكانان في الجزائر العاصمة' : OPEN_VENUES[0].name}
-          text={two ? 'لكل فوج مكانه: تحقّق من مكان فوجك قبل التنقل.' : `مقر ${openNames}، بالجزائر العاصمة.`}
+          title={two ? 'مكانان في باب الزوار، الجزائر العاصمة' : OPEN_VENUES[0].name}
+          text={two ? 'لكل فوج مكانه: تحقّق من مكان فوجك قبل التنقل.' : `مقر ${openNames}، ${OPEN_VENUES[0].address}.`}
         />
         <div className="venues">
           {OPEN_VENUES.map((v, i) => (
@@ -669,14 +635,8 @@ export function Location() {
               <div className="where-info">
                 <span className="venue-groups">{v.groups.map((g) => g.name).join(' و')}</span>
                 <h3 dir="ltr">{v.name}</h3>
+                <p className="venue-area">{v.address}</p>
                 <ul>
-                  <li>
-                    <PinIcon width={24} height={24} />
-                    <span>
-                      <b>العنوان</b>
-                      {v.address}
-                    </span>
-                  </li>
                   <li>
                     <CalendarIcon width={24} height={24} />
                     <span>

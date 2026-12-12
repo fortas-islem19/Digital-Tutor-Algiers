@@ -1,4 +1,4 @@
-import { Faq, Footer, Gallery, Gifts, Groups, Header, Hero, Learn, Location, MobileBar, Program, Testimonials, Ticket, ToolsStrip, Trainer } from './components/Sections'
+import { Faq, Footer, Gallery, Gifts, Groups, Header, Hero, Learn, Location, MobileBar, Testimonials, Ticket, ToolsStrip, Trainer } from './components/Sections'
 import RegisterForm from './components/RegisterForm'
 
 export default function App() {
@@ -10,7 +10,6 @@ export default function App() {
         <Groups />
         <ToolsStrip />
         <Learn />
-        <Program />
         <Gallery />
         <Testimonials />
         <Trainer />
