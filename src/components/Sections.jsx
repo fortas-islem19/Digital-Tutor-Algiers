@@ -2,15 +2,19 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import logoWhite from '../assets/logo-mark-white.png'
 import logoFull from '../assets/logo-full-purple.png'
-import { COURSE, GROUPS, OLD_PRICE, OPEN_GROUPS, PHONES, PRICE, VENUE, formatDA, seatsLeft, seatsText } from '../config'
-import { AUDIENCE, AXES, FAQ, GEMINI, OUTPUTS, RECORDED, REQUIREMENTS, SCHEDULE, TOOL_GIFTS } from '../data'
+import { COURSE, OLD_PRICE, OPEN_GROUPS, PAST_GROUPS, PHONES, PRICE, SHOWN_GROUPS, VENUES, formatDA, seatsLeft, seatsText, venueOf } from '../config'
+import { AUDIENCE, AXES, FAQ, OUTPUTS, RECORDED, REQUIREMENTS, SCHEDULE, TESTIMONIALS, TOOL_GIFTS } from '../data'
 import { CalendarIcon, CameraIcon, CapIcon, CheckIcon, ClockIcon, GiftIcon, PhoneIcon, PinIcon, PlayIcon, UsersIcon } from './Icons'
 import { Reveal } from './Motion'
 
 const ONE_OPEN = OPEN_GROUPS.length === 1
-const openDates = OPEN_GROUPS.map((g) => g.dates.replace(' 2026', '')).join(' أو ')
-// Compact form for tight spots, e.g. "3 – 4 أو 5 – 6 ديسمبر"
-const shortDates = openDates.replace(/ ديسمبر أو /g, ' أو ')
+const openDates = OPEN_GROUPS.map((g) => g.dates).join(' أو ')
+const shortDates = OPEN_GROUPS.map((g) => g.short || g.dates).join(' أو ')
+const PAST_COUNT = ['', 'اكتمل الفوج الأول', 'اكتمل الفوجان الأول والثاني', 'اكتملت الأفواج الثلاثة الأولى', 'اكتملت الأفواج الأربعة الأولى', 'اكتملت الأفواج الخمسة الأولى']
+const pastText = PAST_COUNT[PAST_GROUPS.length] || `اكتملت ${PAST_GROUPS.length} أفواج`
+const openNames = OPEN_GROUPS.length === 2 ? `الفوجين ${OPEN_GROUPS.map((g) => g.name.replace('الفوج ', '')).join(' و')}` : OPEN_GROUPS.map((g) => g.name).join(' و')
+// Venues of the open groups, without repeats
+const OPEN_VENUES = [...new Set(OPEN_GROUPS.map((g) => g.venue))].map((k) => ({ key: k, ...VENUES[k], groups: OPEN_GROUPS.filter((g) => g.venue === k) }))
 
 // Lets any "register in this group" button pre-select the group in the form
 export function pickGroup(id) {
@@ -100,9 +104,9 @@ function Countdown() {
 
 export function Hero() {
   const facts = [
-    [CalendarIcon, ONE_OPEN ? 'الفوج المفتوح' : 'الأفواج المفتوحة', `${openDates} 2026`],
+    [CalendarIcon, ONE_OPEN ? 'الفوج المفتوح' : 'الأفواج المفتوحة', shortDates],
     [ClockIcon, 'التوقيت', COURSE.hours],
-    [PinIcon, 'المكان', VENUE.name],
+    [PinIcon, 'المكان', OPEN_VENUES.map((v) => v.name).join(' و')],
     [UsersIcon, 'المقاعد', `${COURSE.seats} مقعدًا لكل فوج`],
   ]
   return (
@@ -112,9 +116,7 @@ export function Hero() {
           {COURSE.edition} · تكوين حضوري بالجزائر العاصمة
         </motion.span>
         <motion.p className="hero-notice" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}>
-          {ONE_OPEN
-            ? `اكتمل الفوجان الأول والثاني، والتسجيل مفتوح في ${OPEN_GROUPS[0].name}: ${openDates}`
-            : `اكتمل الفوج الأول، وفتحنا فوجين جديدين: ${openDates.replace(' أو ', ' و')}`}
+          {`${pastText}، والتسجيل مفتوح الآن في ${openNames}: ${openDates.replace(' أو ', ' و')}`}
         </motion.p>
         <motion.ul className="hero-seats" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }}>
           {OPEN_GROUPS.map((g) => (
@@ -162,9 +164,9 @@ export function Groups() {
   return (
     <section className="sec groups-sec" id="groups">
       <div className="wrap">
-        <SectionTitle kicker="الأفواج" title="اختر الفوج الذي يناسبك" text={`نفس البرنامج والمدرّب والمكان في كل فوج، ${COURSE.hours}. ${COURSE.seats} مقعدًا لكل فوج.`} />
+        <SectionTitle kicker="الأفواج" title="اختر الفوج الذي يناسبك" text={`نفس البرنامج والمدرّب والسعر في كل فوج، ${COURSE.hours}. ${COURSE.seats} مقعدًا لكل فوج.`} />
         <div className="groups">
-          {GROUPS.map((g, i) => {
+          {SHOWN_GROUPS.map((g, i) => {
             return (
               <Reveal key={g.id} delay={i * 0.08} className={`group${g.full ? ' is-full' : ''}`}>
                 <div className="group-head">
@@ -172,6 +174,9 @@ export function Groups() {
                   <span className={`status ${g.full ? 'closed' : 'open'}`}>{g.full ? 'مكتمل' : 'التسجيل مفتوح'}</span>
                 </div>
                 <p className="group-dates">{g.dates}</p>
+                <p className="group-venue">
+                  <PinIcon width={18} height={18} /> {venueOf(g).name}
+                </p>
                 <ul className="group-days">
                   {g.days.map((d, k) => (
                     <li key={d}>
@@ -201,7 +206,7 @@ export function Groups() {
 }
 
 /* ---------- Tools strip ---------- */
-const ALL_TOOLS = ['ChatGPT', 'Gemini', 'Claude', 'Canva', 'Genially', 'NotebookLM', 'Gamma', 'Manus', 'Google Flow', 'Wordwall', 'Google Forms', 'Brisk', 'Napkin']
+const ALL_TOOLS = ['ChatGPT', 'Gemini', 'Claude', 'Canva', 'Google AI Studio', 'NotebookLM', 'Gamma', 'Manus', 'Google Flow', 'ElevenLabs', 'Google Forms', 'Brisk', 'Napkin']
 
 export function ToolsStrip() {
   return (
@@ -299,7 +304,7 @@ export function Program() {
   return (
     <section className="sec sec-tint" id="program">
       <div className="wrap">
-        <SectionTitle kicker="البرنامج الزمني" title="يومان، 12 ساعة تكوين" text={`نفس البرنامج في كل الأفواج: 6 ساعات في اليوم، ${COURSE.hours}، مع استراحة قهوة.`} />
+        <SectionTitle kicker="البرنامج الزمني" title={`يومان، ${COURSE.totalHours} ساعة تكوين`} text={`نفس البرنامج في كل الأفواج: ${COURSE.hoursPerDay} ساعات في اليوم، ${COURSE.hours}، مع استراحة قهوة.`} />
         <div className="day-tabs" role="tablist">
           {COURSE.days.map((d, i) => (
             <button key={d.label} type="button" role="tab" aria-selected={day === i} className={day === i ? 'on' : ''} onClick={() => setDay(i)}>
@@ -541,43 +546,21 @@ export function Gifts() {
   return (
     <section className="sec" id="gifts">
       <div className="wrap">
-        <SectionTitle kicker="مع التسجيل" title="هدايا الدورة" text="اشتراكات وأدوات تبقى معك بعد التكوين لتواصل العمل بها." />
-        <div className="gifts">
-          <Reveal className="gift-big">
-            <span className="gift-badge">
-              <GiftIcon width={20} height={20} /> الهدية الكبرى
-            </span>
-            <h3>
-              اشتراك <span dir="ltr">Gemini</span>
-            </h3>
-            <table>
-              <tbody>
-                {GEMINI.map(([n, d]) => (
-                  <tr key={n}>
-                    <th dir="ltr">{n}</th>
-                    <td>{d}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Reveal>
-          <Reveal delay={0.1} className="gift-table">
+        <SectionTitle kicker="مع التسجيل" title="هدايا الدورة" text="اشتراكات مدفوعة في أدوات الذكاء الاصطناعي تبقى معك بعد التكوين لتواصل العمل بها." />
+        <div className="gifts gifts-one">
+          <Reveal className="gift-table">
             <table>
               <thead>
                 <tr>
                   <th>الأداة</th>
                   <th>الاستخدام</th>
-                  <th>المدة</th>
                 </tr>
               </thead>
               <tbody>
-                {TOOL_GIFTS.map(([n, u, d]) => (
+                {TOOL_GIFTS.map(([n, u]) => (
                   <tr key={n}>
                     <th dir="ltr">{n}</th>
                     <td>{u}</td>
-                    <td>
-                      <span className="dur">{d}</span>
-                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -641,7 +624,7 @@ export function Ticket() {
                 <div key={g.id} className="seat-group">
                   <p className="seats-line">
                     <span>
-                      {g.name} <small>({g.dates.replace(' 2026', '')})</small>
+                      {g.name} <small>({g.short || g.dates})</small>
                     </span>
                     <b>{seatsText(g)}</b>
                   </p>
@@ -666,42 +649,77 @@ export function Ticket() {
 
 /* ---------- Location ---------- */
 export function Location() {
+  const two = OPEN_VENUES.length > 1
   return (
     <section className="sec" id="where">
       <div className="wrap">
-        <SectionTitle kicker="مكان الدورة" title={VENUE.name} text="مقر دورة الأستاذ الرقمي للفوجين الثاني والثالث، بالجزائر العاصمة." />
-        <div className="where">
-          <Reveal className="map">
-            <iframe title="موقع الدورة على خرائط Google" src={VENUE.embed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
-          </Reveal>
-          <Reveal delay={0.1} className="where-info">
-            <ul>
-              <li>
-                <PinIcon width={24} height={24} />
-                <span>
-                  <b>العنوان</b>
-                  {VENUE.address}
-                </span>
-              </li>
-              <li>
-                <CalendarIcon width={24} height={24} />
-                <span>
-                  <b>{ONE_OPEN ? 'الفوج المفتوح' : 'الأفواج المفتوحة'}</b>
-                  {OPEN_GROUPS.map((g) => `${g.name}: ${g.days.join(' و')}`).join('، ')}
-                </span>
-              </li>
-              <li>
-                <ClockIcon width={24} height={24} />
-                <span>
-                  <b>التوقيت</b>
-                  {COURSE.hours}، والاستقبال ابتداءً من 08:30
-                </span>
-              </li>
-            </ul>
-            <a href={VENUE.mapsLink} target="_blank" rel="noopener noreferrer" className="btn btn-purple">
-              <PinIcon width={20} height={20} /> افتح الموقع في Google Maps
-            </a>
-          </Reveal>
+        <SectionTitle
+          kicker="مكان الدورة"
+          title={two ? 'مكانان في الجزائر العاصمة' : OPEN_VENUES[0].name}
+          text={two ? 'لكل فوج مكانه: تحقّق من مكان فوجك قبل التنقل.' : `مقر ${openNames}، بالجزائر العاصمة.`}
+        />
+        <div className="venues">
+          {OPEN_VENUES.map((v, i) => (
+            <Reveal key={v.key} delay={i * 0.1} className="venue">
+              <div className="map">
+                <iframe title={`موقع ${v.name} على خرائط Google`} src={v.embed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+              </div>
+              <div className="where-info">
+                <span className="venue-groups">{v.groups.map((g) => g.name).join(' و')}</span>
+                <h3 dir="ltr">{v.name}</h3>
+                <ul>
+                  <li>
+                    <PinIcon width={24} height={24} />
+                    <span>
+                      <b>العنوان</b>
+                      {v.address}
+                    </span>
+                  </li>
+                  <li>
+                    <CalendarIcon width={24} height={24} />
+                    <span>
+                      <b>التاريخ</b>
+                      {v.groups.map((g) => g.days.join(' و')).join('، ')}
+                    </span>
+                  </li>
+                  <li>
+                    <ClockIcon width={24} height={24} />
+                    <span>
+                      <b>التوقيت</b>
+                      {COURSE.hours}، والاستقبال ابتداءً من 08:30
+                    </span>
+                  </li>
+                </ul>
+                <a href={v.mapsLink} target="_blank" rel="noopener noreferrer" className="btn btn-purple">
+                  <PinIcon width={20} height={20} /> افتح الموقع في Google Maps
+                </a>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------- Testimonials (hidden until TESTIMONIALS in data.js has entries) ---------- */
+export function Testimonials() {
+  if (!TESTIMONIALS.length) return null
+  return (
+    <section className="sec sec-soft" id="reviews">
+      <div className="wrap">
+        <SectionTitle kicker="آراء المشاركين" title="ماذا قال المشاركون في الأفواج السابقة؟" />
+        <div className="reviews">
+          {TESTIMONIALS.map(([text, name, role], i) => (
+            <Reveal key={name + i} delay={(i % 3) * 0.08} as="figure" className="review">
+              <span className="review-mark" aria-hidden="true">”</span>
+              <blockquote>{text}</blockquote>
+              <figcaption>
+                <b>{name}</b>
+                {role && <small>{role}</small>}
+              </figcaption>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

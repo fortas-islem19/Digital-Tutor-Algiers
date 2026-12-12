@@ -63,15 +63,20 @@ Payment details, the Slick-Pay link and the WhatsApp number are in `src/config.j
 
 The course runs in several groups with the same programme, trainer, venue and price. They are listed in `GROUPS` in `src/config.js`:
 
-| Group | Dates | Status |
-| --- | --- | --- |
-| الفوج الأول | 20 – 21 November 2026 | full (registration closed) |
-| الفوج الثاني | Thursday 3 – Friday 4 December 2026 | full (registration closed) |
-| الفوج الثالث | Saturday 5 – Sunday 6 December 2026 | open |
+| Group | Dates | Venue | Status |
+| --- | --- | --- | --- |
+| الفوج الأول | 20 – 21 November 2026 | Coffice | past (hidden) |
+| الفوج الثاني | 3 – 4 December 2026 | Faracha Holistic Center | past (hidden) |
+| الفوج الثالث | 5 – 6 December 2026 | Faracha Holistic Center | past (hidden) |
+| الفوج الرابع | Wednesday 30 – Thursday 31 December 2026 | ECF Coworking | open |
+| الفوج الخامس | Friday 1 – Saturday 2 January 2027 | Faracha Holistic Center | open |
 
+- Each group names its venue with `venue` (a key of `VENUES`). The location section shows one card with a map per venue of the open groups.
+- Set `past: true` on a finished group to hide it; the hero then says «اكتملت الأفواج … الأولى».
 - To close a group, set `full: true`. It stays on the page marked «مكتمل» and can't be picked in the form.
-- To show seats left, update `seatsTaken` (14 seats per group, `COURSE.seats`). With 0 the page says «14 مقعدًا فقط»; once seats are taken it says «بقي X مقاعد فقط». To show a phrase instead of a number, set `seatsNote` (group 3 currently uses «مقاعد قليلة متبقية»).
-- To add a group, copy an entry and change `id`, `name`, `dates`, `days` and `startsAt`.
+- To show seats left, update `seatsTaken` (20 seats per group, `COURSE.seats`). With 0 the page says «20 مقعدًا فقط»; once seats are taken it says «بقي X مقاعد فقط». To show a phrase instead of a number, set `seatsNote` (e.g. «مقاعد قليلة متبقية»).
+- To add a group, copy an entry and change `id`, `name`, `dates`, `short`, `days`, `startsAt` and `venue`.
+- Participants' testimonials go in `TESTIMONIALS` in `src/data.js` as `[text, name, role]`. The «آراء المشاركين» section stays hidden while the list is empty.
 
 The groups section, the hero, the countdown (to the next open group), the price ticket, the location and the form all read from this list. The form requires a group; FormBold receives it as `الفوج`, and the Meta Pixel `Purchase` event names it in `content_name`.
 

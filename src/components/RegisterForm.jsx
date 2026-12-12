@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { submitRegistration } from '../lib/submit'
 import { normalizePhone, validate } from '../lib/validate'
 import { WILAYAS } from '../lib/wilayas'
-import { COURSE, GROUPS, OPEN_GROUPS, PAYMENT, PHONES, PRICE, WHATSAPP, formatDA, groupLabel, seatsText } from '../config'
+import { COURSE, GROUPS, OPEN_GROUPS, SHOWN_GROUPS, venueOf, PAYMENT, PHONES, PRICE, WHATSAPP, formatDA, groupLabel, seatsText } from '../config'
 import { Reveal } from './Motion'
 
 const initial = {
@@ -286,7 +286,7 @@ export default function RegisterForm() {
                   </legend>
                   <Field label="" name="group" error={visible('group')} full>
                     <div className="group-options" role="radiogroup" id="group" tabIndex={-1} aria-label="الفوج" aria-invalid={!!visible('group')}>
-                      {GROUPS.map((g) => (
+                      {SHOWN_GROUPS.map((g) => (
                         <label key={g.id} className={`group-option${values.group === g.id ? ' on' : ''}${g.full ? ' off' : ''}`}>
                           <input type="radio" name="group" value={g.id} checked={values.group === g.id} onChange={onChange} disabled={g.full} />
                           <span className="go-card">
@@ -298,6 +298,7 @@ export default function RegisterForm() {
                             </span>
                             <span className="go-dates">{g.dates}</span>
                             <small className="go-days">{g.days.join(' و')}</small>
+                            <small className="go-venue">📍 {venueOf(g).name}</small>
                             <small className={`go-badge ${g.full ? 'full' : 'open'}`}>{seatsText(g)}</small>
                           </span>
                         </label>

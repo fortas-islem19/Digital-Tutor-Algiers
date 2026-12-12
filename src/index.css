@@ -2209,3 +2209,125 @@ legend span {
     padding: 6px 14px;
   }
 }
+
+/* ---------- Venues (one card per venue) ---------- */
+.venues {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 24px;
+}
+
+.venue {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.venue .map {
+  min-height: 260px;
+  border: 0;
+  border-radius: 0;
+}
+
+.venue .map iframe {
+  min-height: 260px;
+}
+
+.venue .where-info {
+  padding: 22px;
+  align-content: start;
+}
+
+.venue .where-info h3 {
+  margin: 0;
+  text-align: right;
+  font-size: 1.4rem;
+  color: var(--purple-800);
+}
+
+.venue-groups {
+  justify-self: start;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--purple-950);
+  font-weight: 800;
+}
+
+.group-venue {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 8px;
+  font-weight: 700;
+  color: var(--purple-700);
+}
+
+.group-venue svg {
+  flex: none;
+  color: var(--purple-500);
+}
+
+.go-venue {
+  font-weight: 700;
+  color: var(--purple-700);
+}
+
+.group-option.on .go-venue {
+  color: var(--yellow);
+}
+
+/* Gifts without the big Gemini card */
+.gifts.gifts-one {
+  grid-template-columns: 1fr;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+/* ---------- Testimonials ---------- */
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+}
+
+.review {
+  position: relative;
+  margin: 0;
+  padding: 28px 24px 22px;
+  border-radius: 22px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--purple-500);
+  display: grid;
+  gap: 16px;
+}
+
+.review-mark {
+  position: absolute;
+  top: 4px;
+  left: 18px;
+  font-size: 4.5rem;
+  line-height: 1;
+  color: var(--purple-100);
+  font-family: Georgia, serif;
+}
+
+.review blockquote {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.9;
+  color: var(--purple-950);
+}
+
+.review figcaption b {
+  display: block;
+  color: var(--purple-800);
+}
+
+.review figcaption small {
+  color: var(--text-2);
+}
