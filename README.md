@@ -69,7 +69,6 @@ The course runs in several groups with the same programme, trainer, venue and pr
 | الفوج الثاني | 3 – 4 December 2026 | Faracha Holistic Center | past (hidden) |
 | الفوج الثالث | 5 – 6 December 2026 | Faracha Holistic Center | past (hidden) |
 | الفوج الرابع | Wednesday 30 – Thursday 31 December 2026 | ECF Coworking | open |
-| الفوج الخامس | Friday 1 – Saturday 2 January 2027 | Faracha Holistic Center | open |
 
 - Each group names its venue with `venue` (a key of `VENUES`). The location section shows one card with a map per venue of the open groups.
 - Set `past: true` on a finished group to hide it; the hero then says «اكتملت الأفواج … الأولى».

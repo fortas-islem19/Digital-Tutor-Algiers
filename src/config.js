@@ -12,7 +12,7 @@ export const COURSE = {
   subtitle: 'الذكاء الاصطناعي في التعليم',
   edition: 'الطبعة الثانية',
   // Short summary of the open groups' dates
-  dates: '30 ديسمبر 2026 – 2 جانفي 2027',
+  dates: '30 – 31 ديسمبر 2026',
   // The two days of the programme (same for every group)
   days: [
     { label: 'اليوم الأول', theme: 'المحتوى والوسائط' },
@@ -64,17 +64,6 @@ export const GROUPS = [
     full: false,
     seatsTaken: 0,
     venue: 'ecf',
-  },
-  {
-    id: 'g5',
-    name: 'الفوج الخامس',
-    dates: '1 – 2 جانفي 2027',
-    short: '1 – 2 جانفي',
-    days: ['الجمعة 1 جانفي', 'السبت 2 جانفي'],
-    startsAt: '2027-01-01T08:30:00+01:00',
-    full: false,
-    seatsTaken: 0,
-    venue: 'faracha',
   },
 ]
 
