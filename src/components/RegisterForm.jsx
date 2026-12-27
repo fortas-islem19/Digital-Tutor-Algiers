@@ -33,13 +33,39 @@ const PAYMENT_LABEL = { online: 'دفع إلكتروني (CIB / الذهبية)'
 
 const groupById = (id) => GROUPS.find((g) => g.id === id)
 
-const trackPurchase = (category, group) =>
-  window.fbq?.('track', 'Purchase', {
+const cookie = (n) => document.cookie.split('; ').find((c) => c.startsWith(`${n}=`))?.split('=')[1]
+
+// Meta: Purchase from the browser pixel and, with the same event ID, from the server (Conversions API, /api/meta-capi)
+const trackPurchase = (category, group, person) => {
+  const eventId = `reg-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
+  const custom_data = {
     value: PRICE,
     currency: 'DZD',
     content_name: `دورة الأستاذ الرقمي - ${group?.name || 'السبورة'}`,
     content_category: category,
-  })
+  }
+  window.fbq?.('track', 'Purchase', custom_data, { eventID: eventId })
+  try {
+    fetch('/api/meta-capi', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      keepalive: true,
+      body: JSON.stringify({
+        event_name: 'Purchase',
+        event_id: eventId,
+        url: window.location.href,
+        email: person.email,
+        phone: person.phone,
+        name: person.fullName,
+        fbp: cookie('_fbp'),
+        fbc: cookie('_fbc'),
+        custom_data,
+      }),
+    }).catch(() => {})
+  } catch {
+    // Tracking must never block the registration
+  }
+}
 
 function Field({ label, name, error, required, full, hint, children }) {
   return (
@@ -211,8 +237,8 @@ export default function RegisterForm() {
       return
     }
 
-    // Meta Pixel: Purchase after FormBold accepts the registration, as on the China page
-    trackPurchase(values.profile, groupById(values.group))
+    // Meta: Purchase after FormBold accepts the registration (pixel + Conversions API)
+    trackPurchase(values.profile, groupById(values.group), clean)
 
     if (values.payment === 'online') {
       setState('redirecting')

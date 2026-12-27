@@ -57,7 +57,9 @@ Payment details, the Slick-Pay link and the WhatsApp number are in `src/config.j
 
 ## Meta Pixel
 
-`index.html` loads the course's own Meta Pixel (ID `1674432380905103`) and tracks `PageView`. `Purchase` (value 18,000 DZD, with the chosen status as `content_category`) is sent once per registration, when FormBold accepts it, whichever payment method is chosen.
+`index.html` loads the course's own Meta Pixel (ID `1160769403338035`) and tracks `PageView`. `Purchase` (value 20,000 DZD, with the chosen status as `content_category`) is sent once per registration, when FormBold accepts it, whichever payment method is chosen.
+
+The same `Purchase` is also sent from the server through the Meta Conversions API (`api/meta-capi.js`, a Vercel function). Both carry the same `event_id`, so Meta counts each registration once. The server event adds hashed email, phone and name, the `_fbp`/`_fbc` cookies, IP and user agent for better matching. The access token lives only in the Vercel environment variable `META_ACCESS_TOKEN` (type *sensitive*), never in the code. Without it the function does nothing and the pixel still works. To use another pixel, change the ID in `index.html` and set `META_PIXEL_ID` in Vercel.
 
 ## Groups (أفواج)
 
